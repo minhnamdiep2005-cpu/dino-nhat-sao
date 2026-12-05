@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dino Nhặt Sao – game mini pixel art: điều khiển khủng long nhặt sao, né đá dưới bầu trời đêm.">
+  <title>Dino Nhặt Sao</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-wrapper" id="game-wrapper">
+    <!-- Thanh thông tin: điểm, cấp độ, mạng -->
+    <div class="hud" id="hud">
+      <div class="hud-item">ĐIỂM <span id="score-value">0</span></div>
+      <div class="hud-item">CẤP <span id="level-value">1</span></div>
+      <div class="hud-item">MẠNG <span id="lives-value" class="hearts">♥♥♥</span></div>
+    </div>
+
+    <!-- Khung vẽ game -->
+    <canvas id="game-canvas" width="480" height="640"></canvas>
+
+    <!-- Màn hình bắt đầu -->
+    <section class="overlay" id="start-screen">
+      <h1 class="game-title">DINO<br>NHẶT SAO</h1>
+      <div class="panel">
+        <h2>Cách chơi</h2>
+        <ul class="instructions">
+          <li><span class="key">←</span><span class="key">→</span> hoặc <span class="key">A</span><span class="key">D</span> để di chuyển</li>
+          <li><span class="icon-star">★</span> Nhặt sao: <b>+1 điểm</b></li>
+          <li><span class="icon-rock">●</span> Chạm đá tím: <b>mất 1 mạng</b></li>
+          <li>Cứ 5 điểm, vật rơi nhanh hơn 10%!</li>
+        </ul>
+      </div>
+      <button class="pixel-button" id="start-button" type="button">BẮT ĐẦU</button>
+      <p class="hint">hoặc nhấn Enter / Space</p>
+    </section>
+
+    <!-- Màn hình kết thúc -->
+    <section class="overlay hidden" id="game-over-screen">
+      <h2 class="game-over-title">HẾT MẠNG!</h2>
+      <div class="panel">
+        <p class="final-label">Điểm của bạn</p>
+        <p class="final-score" id="final-score">0</p>
+        <p class="best-score">Kỷ lục: <span id="best-score">0</span></p>
+      </div>
+      <button class="pixel-button" id="restart-button" type="button">CHƠI LẠI</button>
+      <p class="hint">hoặc nhấn Enter / Space</p>
+    </section>
+
+    <!-- Nút cảm ứng cho điện thoại -->
+    <div class="touch-controls" id="touch-controls">
+      <button class="touch-button" id="touch-left" type="button" aria-label="Sang trái">◀</button>
+      <button class="touch-button" id="touch-right" type="button" aria-label="Sang phải">▶</button>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
